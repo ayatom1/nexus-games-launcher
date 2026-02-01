@@ -1,0 +1,52 @@
+{
+  "name": "nexus-games",
+  "version": "1.0.0",
+  "description": "Nexus Games - Modern Game Launcher",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && electron-builder",
+    "preview": "vite preview",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:build": "vite build && electron-builder"
+  },
+  "build": {
+    "appId": "com.ayatom.nexusgames",
+    "productName": "Nexus Games",
+    "win": {
+      "icon": "public/logo.png",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "keywords": [
+    "game",
+    "launcher",
+    "electron",
+    "nexus"
+  ],
+  "author": "Nexus Games",
+  "license": "MIT",
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "firebase": "^12.8.0",
+    "lottie-web": "^5.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "png-to-ico": "^3.0.1",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "vite-plugin-electron": "^0.28.0",
+    "wait-on": "^7.2.0"
+  }
+}

@@ -1,0 +1,10 @@
+flask
+flask-cors
+requests
+speedtest-cli
+mega.py
+beautifulsoup4
+dnspython
+pymongo
+selenium
+webdriver-manager

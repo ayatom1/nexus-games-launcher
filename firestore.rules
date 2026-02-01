@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+  
+    // Games: Everyone can read (Store), but only logged-in users can publish/edit
+    match /games/{gameId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Users: Logged-in users can read/write user profiles
+    // This allows you to update your own avatar/tier, and allows Admins (you) to Ban other users
+    match /users/{userId} {
+      allow read, write: if request.auth != null;
+    }
+    
+  }
+}

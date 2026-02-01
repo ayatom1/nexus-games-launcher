@@ -1,0 +1,25 @@
+{
+    "version": "1.0.0",
+    "settings": {
+        "general": {
+            "language": "en",
+            "autoStart": false,
+            "minimizeToTray": true
+        },
+        "appearance": {
+            "theme": "dark",
+            "accentColor": "#3b82f6"
+        },
+        "downloads": {
+            "downloadPath": "",
+            "maxConcurrentDownloads": 3,
+            "speedLimit": 0,
+            "autoExtract": true,
+            "notifyOnComplete": true
+        },
+        "privacy": {
+            "analytics": false,
+            "crashReports": true
+        }
+    }
+}

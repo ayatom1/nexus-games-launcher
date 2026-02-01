@@ -1,0 +1,432 @@
+@tailwind base;
+@tailwind components;
+
+/* Active Nav Item */
+/* Active Nav Item - Neutral Style */
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: white !important;
+  border-left: 3px solid #ffffff;
+}
+
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #000000;
+  color: #fff;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Geometric Background Pattern - Like Logo */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(135deg, transparent 0%, transparent 45%, rgba(26, 26, 26, 0.3) 45%, rgba(26, 26, 26, 0.3) 55%, transparent 55%, transparent 100%),
+    linear-gradient(45deg, transparent 0%, transparent 45%, rgba(42, 42, 42, 0.2) 45%, rgba(42, 42, 42, 0.2) 55%, transparent 55%, transparent 100%),
+    linear-gradient(135deg, rgba(26, 26, 26, 0.1) 0%, transparent 100%),
+    #000000;
+  background-size: 100px 100px, 100px 100px, 100% 100%, 100% 100%;
+  background-position: 0 0, 50px 50px, 0 0, 0 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #1a1a1a, #404040);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #2a2a2a, #505050);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(80, 80, 80, 0.5));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 20px rgba(64, 64, 64, 0.8));
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+/* Glass Effect - Dark Version */
+.glass {
+  background: rgba(26, 26, 26, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Gradient Text - Black Theme */
+.gradient-text {
+  background: linear-gradient(135deg, #505050, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button Hover Effect */
+.btn-nexus {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-nexus::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-nexus:hover::before {
+  left: 100%;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #1a1a1a;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #404040;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+input:checked+.toggle-slider {
+  background: linear-gradient(135deg, #1a1a1a, #404040);
+}
+
+input:checked+.toggle-slider:before {
+  transform: translateX(26px);
+  background-color: #ffffff;
+}
+
+/* Settings Tabs */
+.settings-tab {
+  color: #9ca3af;
+  border-bottom: 2px solid transparent;
+}
+
+.settings-tab.active {
+  color: #ffffff;
+  border-bottom-color: #505050;
+}
+
+.settings-tab:hover {
+  color: #ffffff;
+}
+
+/* Range Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #505050;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: #ffffff;
+  transform: scale(1.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #505050;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  background: #ffffff;
+  transform: scale(1.2);
+}
+
+/* Auth Page Animations */
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+/* Admin Dashboard Styles */
+.admin-tab {
+  padding: 0.75rem 1.5rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.6);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.admin-tab:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.admin-tab.active {
+  color: #ffffff;
+  background: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.admin-content {
+  display: block;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.admin-content.hidden {
+  display: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Light Theme Overrides */
+body.theme-light {
+  background: #f0f2f5;
+  color: #1a1a1b;
+}
+
+body.theme-light::before {
+  background: #ffffff;
+  opacity: 0.1;
+}
+
+body.theme-light .glass {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+body.theme-light .gradient-text {
+  background: linear-gradient(135deg, #111827, #4b5563);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+body.theme-light .text-gray-400,
+body.theme-light .text-gray-300 {
+  color: #4b5563;
+}
+
+body.theme-light .bg-nexus-gray,
+body.theme-light .bg-nexus-gray-light {
+  background: #e5e7eb;
+}
+
+body.theme-light .border-white\/10,
+body.theme-light .border-white\/5,
+body.theme-light .border-nexus-gray-light {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.theme-light .settings-tab {
+  color: #6b7280;
+}
+
+body.theme-light .settings-tab.active {
+  color: #111827;
+  border-bottom-color: #111827;
+}
+
+body.theme-light input,
+body.theme-light select {
+  background: #f9fafb !important;
+  color: #111827 !important;
+  border-color: #d1d5db !important;
+}
+
+/* Sidebar Overrides for Light Theme */
+body.theme-light #sidebar {
+  background: #ffffff;
+  border-right-color: #e5e7eb;
+}
+
+body.theme-light .nav-item {
+  color: #4b5563;
+}
+
+body.theme-light .nav-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body.theme-light .nav-item.active {
+  background: #f3f4f6;
+  color: #000000 !important;
+  border-left-color: #000000;
+}
